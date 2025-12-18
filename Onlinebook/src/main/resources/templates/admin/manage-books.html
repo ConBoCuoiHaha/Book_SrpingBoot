@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>HungAbc book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="This is an example dashboard created using build-in elements and components.">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <link th:href="@{/admin/main.css}" rel="stylesheet"></head>
+<body>
+<div class="app-container app-theme-white body-tabs-shadow fixed-sidebar fixed-header">
+    <div class="app-header header-shadow bg-dark header-text-light">
+        <div class="app-header__logo">
+            <div class="logo-src"></div>
+            <div class="header__pane ml-auto">
+                <div>
+                    <button type="button" class="hamburger close-sidebar-btn hamburger--elastic" data-class="closed-sidebar">
+                            <span class="hamburger-box">
+                                <span class="hamburger-inner"></span>
+                            </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="app-header__mobile-menu">
+            <div>
+                <button type="button" class="hamburger hamburger--elastic mobile-toggle-nav">
+                        <span class="hamburger-box">
+                            <span class="hamburger-inner"></span>
+                        </span>
+                </button>
+            </div>
+        </div>
+        <div class="app-header__menu">
+                <span>
+                    <button type="button" class="btn-icon btn-icon-only btn btn-primary btn-sm mobile-toggle-header-nav">
+                        <span class="btn-icon-wrapper">
+                            <i class="fa fa-ellipsis-v fa-w-6"></i>
+                        </span>
+                    </button>
+                </span>
+        </div>
+        <div class="app-header__content">
+
+
+
+            <!-- search BOX -->
+        <div class="app-header-left">
+            <form  class="form-inline mr-auto" th:action="@{/managebooks/searchbook}" th:object="${searchForm}" method="POST">
+                <input class="form-control" th:field="*{searchKey}"  type="text" placeholder="Nhập để tìm kiếm" aria-label="Search">
+                <button class="btn btn-success btn-rounded btn-sm my-0 ml-sm-2" type="submit">Tìm kiếm</button>
+            </form>
+        </div>
+            <!-- search BOX -->
+
+
+
+        <div class="app-header-right">
+            <div class="header-btn-lg pr-0">
+                <div class="widget-content p-0">
+                    <div class="widget-content-wrapper">
+
+                        <div class="widget-content-right header-user-info ml-3">
+
+                                    <a th:href="@{/home/logout}" >
+                                        <button  class="mb-2 mr-2 btn btn-danger" >
+                                            <i class="nav-link-icon fa fa-cog"></i>
+                                            <font color="white">Đăng xuất</font>
+                                        </button>
+
+                                    </a>
+
+                        </div>
+                    </div>
+                </div>
+            </div>        </div>
+    </div>
+    </div>
+
+    <div class="app-main">
+
+        <div class="app-sidebar sidebar-shadow bg-dark sidebar-text-light">
+            <div class="app-header__logo">
+                <div class="logo-src"></div>
+                <div class="header__pane ml-auto">
+                    <div>
+                        <button type="button" class="hamburger close-sidebar-btn hamburger--elastic" data-class="closed-sidebar">
+                                    <span class="hamburger-box">
+                                        <span class="hamburger-inner"></span>
+                                    </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="app-header__mobile-menu">
+                <div>
+                    <button type="button" class="hamburger hamburger--elastic mobile-toggle-nav">
+                                <span class="hamburger-box">
+                                    <span class="hamburger-inner"></span>
+                                </span>
+                    </button>
+                </div>
+            </div>
+            <div class="app-header__menu">
+                        <span>
+                            <button type="button" class="btn-icon btn-icon-only btn btn-primary btn-sm mobile-toggle-header-nav">
+                                <span class="btn-icon-wrapper">
+                                    <i class="fa fa-ellipsis-v fa-w-6"></i>
+                                </span>
+                            </button>
+                        </span>
+            </div>    <div class="scrollbar-sidebar">
+
+            <div  th:insert="admin/side-navbar :: side-navbar-admin">
+                <!-- side navbar reached from outside -->
+            </div>
+
+        </div>
+        </div>
+
+        <div class="app-main__outer">
+            <div class="app-main__inner">
+
+                <div class="app-page-title">
+                    <div class="page-title-wrapper">
+                        <div class="page-title-heading">
+
+                            <div>Quản lý sách
+                                <div class="page-title-subheading">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-title-actions">
+
+                            <div class="d-inline-block dropdown">
+                                <a th:href="@{/managebooks/add-book}">
+                                    <button class="mb-2 mr-2 btn btn-secondary">Thêm sách
+                                    </button>
+                                </a>
+
+                                <div tabindex="-1" role="menu" aria-hidden="true" class="dropdown-menu dropdown-menu-right">
+                                    <ul class="nav flex-column">
+                                        <li class="nav-item">
+                                            <a href="javascript:void(0);" class="nav-link">
+                                                <i class="nav-link-icon lnr-inbox"></i>
+                                                <span>
+                                                            Inbox
+                                                        </span>
+                                                <div class="ml-auto badge badge-pill badge-secondary">86</div>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="javascript:void(0);" class="nav-link">
+                                                <i class="nav-link-icon lnr-book"></i>
+                                                <span>
+                                                            Book
+                                                        </span>
+                                                <div class="ml-auto badge badge-pill badge-danger">5</div>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a href="javascript:void(0);" class="nav-link">
+                                                <i class="nav-link-icon lnr-picture"></i>
+                                                <span>
+                                                    Picture
+                                                </span>
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a disabled href="javascript:void(0);" class="nav-link disabled">
+                                                <i class="nav-link-icon lnr-file-empty"></i>
+                                                <span>
+                                                            File Disabled
+                                                        </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>    </div>
+                </div>
+
+
+                <div class="row">
+
+                    <div class="col-md-6 col-xl-4">
+                        <div class="card mb-3 widget-content bg-midnight-bloom">
+                            <div class="widget-content-wrapper text-white">
+                                <div class="widget-content-left">
+                                    <div class="widget-heading">Tổng số sách</div>
+                                </div>
+                                <!-- Count of Books -->
+                                <div class="widget-content-right">
+                                    <div class="widget-numbers text-white">
+                                        <form class="needs-validation" novalidate action="#" th:action="@{/managebooks/listbooks}" th:object="${totalCount}" method="POST">
+                                            <span th:text="${totalCount.count}"> </span>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- Count of Books -->
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- ISBN ERROR MESSAGE -->
+                <div th:if="${session.Currentisbn.isComeFromAddBook}">
+
+                    <div th:if="${session.Currentisbn.isCurrent_isbn} ">
+                        <div class="alert alert-success" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <h4 class="alert-heading">Sách đã được thêm thành công!</h4>
+                            <p>Quá trình lưu sách đã thành công!</p>
+                            <hr>
+                            <p class="mb-0">Bạn có thể cập nhật số lượng sách qua nút "Cập nhật"</p>
+
+                        </div>
+                    </div>
+
+                    <div th:unless="${session.Currentisbn.isCurrent_isbn}">
+                        <div class="alert alert-danger" role="alert">
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                            <h4 class="alert-heading">LỖI ISBN!</h4>
+                            <p>Cuốn sách bạn định thêm có số ISBN trùng với cuốn sách khác</p>
+                            <hr>
+                            <p class="mb-0">Vui lòng sử dụng nút "Cập nhật" để thay đổi số lượng sách</p>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!--Aybar list can be scrollable --> <!-- MEMET-->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div  style="overflow-x:scroll;" class="main-card mb-3 card">
+
+                            <div class="card-body"><h5 class="card-title">Sách</h5>
+                                <table class="mb-0 table">
+                                    <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Ảnh</th>
+                                        <th>Tên sách <br>-<br>ISBN</th>
+                                        <th>Tác giả <br>-<br>Nhà xuất bản</th>
+                                        <th>
+                                            Năm xuất bản<br>-<br>
+                                            Ngày thêm
+                                        </th>
+                                        <th>Danh mục <br>-<br>Danh mục phụ
+                                        <th>Số lượng</th>
+                                        <th>Giá <br>-<br>% khuyến mãi</th>
+                                        <th>Chủ đề</th>
+                                        <th class="text-center">Hành động</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr data-target="#deleteModal" data-toggle="model" th:each="books:${thebooks}">
+                                        <td style="width: 5%" th:text="${books.getId()}"></td>
+                                        <td style="width: 15%">
+                                            <img th:src="${ books.imageURL}" width="80" height="121">
+                                        </td>
+                                        <td style="width: 10%">
+                                            <p style="width: 150px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" th:text="${books.getTitle()}"></p>
+                                            -
+                                            <p style="width: 150px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" th:text="${books.isbn}"></p>
+                                        </td>
+                                        <td style="width: 10%">
+                                            <p th:text="${books.authorName}"></p>
+                                            -
+                                            <p th:text="${books.publisherName}"></p>
+                                        </td>
+                                        <td style="width: 10%">
+                                            <p th:text="${books.year}"></p>
+                                            -
+                                            <p th:text="${books.addedDate}"></p>
+                                        </td>
+
+                                        <td style="width: 10%">
+                                            <p th:text="${(books.subcategory.category!=null) ? books.getSubcategory().getCategory().getTitle() : 'General'}"></p>
+                                            -
+                                            <p th:text="${books.getSubcategory().getTitle()}"></p>
+                                        </td>
+
+                                        <td style="width: 5%">
+                                            <p th:text="${books.count}"></p>
+                                        </td>
+
+                                        <td style="width: 10%">
+                                            <p th:text="${books.price}+'$'"></p>
+                                            -
+                                            <p th:text="${books.campaign != null} ? ${books.campaign.getDiscountPercentage()}+ '%' : 0 + '%'"></p>
+                                        </td>
+                                        <td style="width: 15%; ">
+
+                                            <p style="width: 150px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" th:text="${books.subject}"></p>
+
+                                        </td>
+                                        <!-- MEMET-->
+                                        <td style="width: 15%" class="text-center">
+                                            <div class="row justify-content-md-center">
+                                                <button type="button" class="btn mr-2 mb-2 btn-primary" style="width: 140px" data-toggle="modal" data-target="#addCampaignModal" th:attrappend="data-target=${books.id}">
+                                                    Cập nhật khuyến mãi
+                                                </button>
+                                            </div>
+                                            <!-- MEMET-->
+                                            <div class="row justify-content-md-center">
+                                                <form action="#" th:action="@{/managebooks/deletebook}" method="POST">
+                                                    <input type="hidden" name="bookId" th:value="${books.id}">
+                                                    <button type="submit" class="mb-2 mr-2 btn btn-danger" style="width: 140px" onclick="if (!(confirm('Bạn có chắc chắn muốn xóa cuốn sách này?'))) return false">
+                                                        Xóa
+                                                    </button>
+                                                </form>
+                                            </div>
+                                            <!-- MEMET-->
+                                            <div class="row justify-content-md-center">
+                                                <form action="#" th:action="@{/managebooks/update-book}" method="POST">
+                                                    <input type="hidden" name="bookId" th:value="${books.id}">
+                                                        <button type="submit" class="mb-2 mr-2 btn btn-info" style="width: 140px">Cập nhật
+                                                        </button>
+                                                </form>
+                                            </div>
+
+                                            <!-- Campaign Modal --> <!-- th:attrappend="id=${books.id}" -->
+                                            <div>
+                                                <div class="modal fade" id="addCampaignModal" th:attrappend="id=${books.id}"
+                                                     tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog" role="document">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                <h6 class="modal-title" id="addCampaignModalLabel" >
+                                                                    <br> Chọn phần trăm khuyến mãi
+                                                                </h6>
+                                                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                    <span aria-hidden="true"> <br> &times;</span>
+                                                                </button>
+                                                            </div>
+                                                            <div class="modal-body">
+
+                                                                <div class="card-body">
+                                                                    <div class="form-group">
+                                                                        <form class="needs-validation" novalidate action="#" th:action="@{/managebooks/add-campaign}" th:object="${campaignButton}" method="POST">
+                                                                            <label class="col-form-label">Ảnh khuyến mãi</label>
+
+                                                                            <input th:field="*{imageUrl}" name="email" id="exampleTitle" placeholder="nhập URL ảnh" type="url" class="form-control" required>
+                                                                            <div class="invalid-feedback">
+                                                                                    Vui lòng nhập đường dẫn hợp lệ.
+                                                                            </div>
+
+                                                                            <label class="col-form-label">Ghi chú khuyến mãi</label>
+
+                                                                            <input th:field="*{note}" name="text" id="exampletext" placeholder="nhập ghi chú" type="text" class="form-control" required>
+                                                                            <div class="invalid-feedback">
+                                                                                    Vui lòng nhập ghi chú.
+                                                                            </div>
+
+                                                                            <label class="col-form-label" for="showDuration">Phần trăm</label>
+                                                                            <input th:field="*{campaignPercentage}" max="100" min="0" id="showDuration" type="number" placeholder="phần trăm" class="form-control">
+
+                                                                            <div class="modal-footer">
+
+                                                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                                                                                <input type="hidden" name="abookId" th:value="${books.id}">
+                                                                                <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+
+                                                                            </div>
+                                                                        </form>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <!-- Campaign Modal -->
+
+
+
+                                            <!--
+                                             Add Campaign Modal start
+                                            <div class="modal fade" id="addCampaignModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title" id="exampleModalLabel" th:text="${books.id}">Select a Campaign Percentage</h5>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+
+
+                                                            <div class="card-body">
+                                                                <div class="form-group">
+                                                                    <label class="form-label" for="showDuration">Percentage</label>
+                                                                    <input max="100" min="0" id="showDuration" type="number" placeholder="ms" class="form-control" value="0">
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                                                            <button type="button" class="btn btn-primary">Save changes</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                             Add Category Modal finish -->
+
+                                        </td>
+
+
+                                    </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="d-block text-center card-footer">
+                                <div style="display: inline-block;text-align:center">
+                                    <ul class="nav nav-pills">
+
+                                        <li class="nav-item"
+                                            th:each="i : ${#numbers.sequence(0,(thebooks.totalPages)-1)}" >
+                                            <a th:href="@{/managebooks/listbooks/(page=${i})}" th:text="${i}" class="nav-link"> </a>
+                                        </li>
+                                    </ul>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!--<div class="app-wrapper-footer">
+                <div class="app-footer">
+                    <div class="app-footer__inner">
+                        <div class="app-footer-left">
+                            <ul class="nav">
+                                <li class="nav-item">
+                                    <a href="javascript:void(0);" class="nav-link">
+                                        Footer Link 1
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="javascript:void(0);" class="nav-link">
+                                        Footer Link 2
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="app-footer-right">
+                            <ul class="nav">
+                                <li class="nav-item">
+                                    <a href="javascript:void(0);" class="nav-link">
+                                        Footer Link 3
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="javascript:void(0);" class="nav-link">
+                                        <div class="badge badge-success mr-1 ml-0">
+                                            <small>NEW</small>
+                                        </div>
+                                        Footer Link 4
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>-->    </div>
+        <script src="http://maps.google.com/maps/api/js?sensor=true"></script>
+    </div>
+
+
+</div>
+
+
+<script type="text/javascript" th:src="@{/admin/scripts/main.js}"></script>
+</body>
+
+<!--
+
+    Are you sure modal
+<div class="modal modal-warning fade in" th:id="deleteModal+${books.id }" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteLabel">Are you sure!</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">No</button>
+                <button th:action="@{/deletebook}" th:object="${books}" method="post" type="button" class="btn btn-primary">Yes</button>
+            </div>
+        </div>
+    </div>
+</div>
+Are you sure modal
+
+-->
+
+</html>
+
+
+
+
+<!--
+
+&lt;!&ndash; Modal &ndash;&gt;
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+-->
+
+
+
+
+
+
+
+<!--<tr>
+                                        <th scope="row">2</th>
+                                        <td>
+                                            <img src="admin/images/book-photos/book2.jpg"
+                                            style="width:50%;">
+                                        </td>
+                                        <td>Norse Mithology<br>-<br>1234-1234-1235
+                                        </td>
+                                        <td>Neil Gailman<br>-<br>Atlas Books
+                                        </td>
+                                        <td>
+                                            2001<br>-<br>
+                                            03.04.2020
+                                        </td>
+                                        <td>Novel<br>-<br>History
+                                        </td>
+                                        <td>
+                                            35
+                                        </td>
+                                        <td>
+                                            23,25$
+                                        </td>
+                                        <td>
+                                            In here, there will be subject of the book
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="row justify-content-md-center">
+                                                <button type="button" class="btn mr-2 mb-2 btn-primary" data-toggle="modal" data-target="#addCampaignModal">
+                                                    Add Campaign
+                                                </button>
+                                            </div>
+                                            <div class="row justify-content-md-center">
+                                                <button class="mb-2 mr-2 btn btn-danger"
+                                                style="padding-left: 36px;padding-right: 36px">Delete
+                                                </button>
+                                            </div>
+                                            <a th:href="@{/update-book.html}">
+                                                <div class="row justify-content-md-center">
+                                                    <button class="mb-2 mr-2 btn btn-info"
+                                                    style="padding-left: 35px;padding-right: 35px">Update
+                                                    </button>
+                                                </div>
+                                            </a>
+
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">3</th>
+                                        <td>
+                                            <img src="admin/images/book-photos/book3.jpg"
+                                            style="width:50%;">
+                                        </td>
+                                        <td>It<br>-<br>1234-1234-1236
+                                        </td>
+                                        <td>Stephen King<br>-<br>Anka Books
+                                        </td>
+                                        <td>
+                                            2001<br>-<br>
+                                            03.04.2020
+                                        </td>
+                                        <td>Novel<br>-<br>Horror
+                                        </td>
+                                        <td>
+                                            35
+                                        </td>
+                                        <td>
+                                            23,25
+                                        </td>
+                                        <td>
+                                            In here, there will be subject of the book
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="row justify-content-md-center">
+                                                <button type="button" class="btn mr-2 mb-2 btn-primary" data-toggle="modal" data-target="#addCampaignModal">
+                                                    Add Campaign
+                                                </button>
+                                            </div>
+                                            <div class="row justify-content-md-center">
+                                                <button class="mb-2 mr-2 btn btn-danger"
+                                                style="padding-left: 36px;padding-right: 36px">Delete
+                                                </button>
+                                            </div>
+                                            <a th:href="@{/update-book.html}">
+                                                <div class="row justify-content-md-center">
+                                                    <button class="mb-2 mr-2 btn btn-info"
+                                                    style="padding-left: 35px;padding-right: 35px">Update
+                                                    </button>
+                                                </div>
+                                            </a>
+
+                                        </td>
+                                    </tr>-->
+
+
+

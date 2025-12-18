@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>HungAbc book</title>
+
+  <meta charset="utf-8">
+  <!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="">
+  
+  <!-- Google Fonts -->
+  <link href='http://fonts.googleapis.com/css?family=Maven+Pro:400,700%7CRaleway:300,400,700%7CPlayfair+Display:700' rel='stylesheet'>
+
+  <!-- Css -->
+
+  <link th:href="@{/user/css/bootstrap.min.css}" rel="stylesheet">
+  <link th:href="@{/user/css/magnific-popup.css}" rel="stylesheet">
+  <link th:href="@{/user/css/font-icons.css}" rel="stylesheet">
+  <link th:href="@{/user/css/sliders.css}" rel="stylesheet">
+  <link th:href="@{/user/css/style.css}" rel="stylesheet">
+  <link th:href="@{/user/css/animate.min.css}" rel="stylesheet">
+
+
+
+  <link th:href="@{/user/img/favicon.ico}" rel="shortcut icon">
+  <link th:href="@{/user/img/apple-touch-icon.png}" rel="apple-touch-icon">
+  <link th:href="@{/user/img/apple-touch-icon-72x72.png}" sizes="72x72" rel="apple-touch-icon">
+  <link th:href="@{/user/img/apple-touch-icon-114x114.png}" sizes="114x114" rel="apple-touch-icon">
+
+</head>
+
+<body>
+
+
+<!-- Preloader -->
+  <div class="loader-mask">
+    <div class="loader">
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+
+  <main class="content-wrapper oh">
+
+    <!-- navigation -->
+    <!-- Page Title -->
+
+    <section class="page-title text-center">
+      <div class="container relative clearfix">
+        <div class="title-holder">
+          <div class="title-text">
+            <h1 class="uppercase"> Truy cập thêm!</h1>
+          </div>
+        </div>
+      </div>
+    </section> <!-- end page title -->
+
+
+    <!-- login -->
+    <section class="section-wrap login-register pt-0 pb-40">
+      <div class="container">
+        <div class="row">
+
+
+          <form id="form-login" th:action="@{/home/loginCustomer}" th:object="${loginForm}" method="post" >
+
+          <div class="col-sm-5 col-sm-offset-1 mb-40">
+            <div class="login">
+              <h4 class="uppercase">Đăng nhập</h4>
+              <p class="form-row form-row-wide">
+                <label>Tên đăng nhập hoặc email
+                  <abbr class="required" title="required">*</abbr>
+                </label>
+
+                <input type="email" id="" class="input-text" th:field="*{email}" placeholder="Nhập email của bạn" value="" required>
+
+              </p>
+              <p class="form-row form-row-wide">
+                <label>Mật khẩu
+                  <abbr class="required" title="required">*</abbr>
+                </label>
+
+                <input type="password" id="password"  class="input-text" th:field="*{password}" placeholder="Nhập mật khẩu" value="" required>
+
+              </p>
+
+              <input type="submit" id="loginOK"   value="Đăng nhập" class="btn" >
+              <br> <br>
+
+
+              <div th:if="${currentUserAut.succesfulRegister} ">
+
+                <div class="alert alert-success" role="alert">
+
+                  <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                  </button>
+
+                  <h4 class="alert-heading">Đăng ký thành công!</h4>
+                  <hr>
+                  <br>
+                  <p>Bây giờ bạn có thể đăng nhập!</p>
+                  <p class="mb-0">Mua sắm vui vẻ!</p>
+
+                </div>
+
+              </div>
+
+              <div th:if="${currentUserAut.loginWrongPassword} ">
+
+              <div class="alert alert-danger alert-dismissible" role="alert">
+                 Sai mật khẩu! Vui lòng kiểm tra mật khẩu và thử lại
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+
+              </div>
+
+              <div th:if="${currentUserAut.loginWrongEmail} ">
+              <div class="alert alert-danger alert-dismissible" role="alert">
+                Không có người dùng như vậy. Vui lòng đăng ký trước khi đăng nhập.
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          </form>
+
+          <div class="col-sm-5">
+
+
+            <form id="form-register" th:action="@{/home/registerCustomer}" th:object="${registerForm}" method="post">
+
+                <h4 class="uppercase">Đăng ký</h4>
+                <p class="form-row form-row-wide">
+                    <label>Họ và tên
+                    <abbr class="required" title="required">*</abbr>
+                    </label>
+
+                     <input type="text" class="input-text" th:field="*{name}" placeholder="Nhập tên của bạn!" value="" required>
+
+                </p>
+                <p class="form-row form-row-wide">
+                    <label>Email
+                    <abbr class="required" title="required">*</abbr>
+                    </label>
+
+                      <input type="email" th:field="*{email}" class="input-text" placeholder="Nhập email của bạn!" value="" required>
+              </p>
+              <p class="form-row form-row-wide">
+                <label>Mật khẩu
+                  <abbr class="required" title="required">*</abbr>
+                </label>
+                      <input type="password" id="reg_password" class="input-text" th:field="*{password}" placeholder="Nhập mật khẩu" value="" required>
+              </p>
+
+              <p class="form-row form-row-wide">
+                <label>Nhập lại mật khẩu
+                  <abbr class="required" title="required">*</abbr>
+                </label>
+                <input type="password" class="input-text" id="reg_confirmed_password"  th:field="*{repeatedPassword}" placeholder="Nhập lại mật khẩu của bạn" value="" required>
+              </p>
+
+              <p class="form-row form-row-wide">
+                <label>Số điện thoại
+                  <abbr class="required" title="required">*</abbr>
+                </label>
+                     <input type="text" class="input-text" th:field="*{phone}" placeholder="Nhập số điện thoại" value="" required>
+              </p>
+              <p class="form-row form-row-wide">
+                <label>Địa chỉ
+                  <abbr class="required" title="required">*</abbr>
+                </label>
+                      <input type="text" class="input-text" th:field="*{address}" placeholder="Nhập địa chỉ của bạn!" value="" required>
+              </p>
+                      <input type="submit" value="Đăng ký" class="btn">
+            </form>
+            <br>
+            <div th:if="${currentUserAut.wrongCredentials}"  >
+              <div class="alert alert-danger alert-dismissible" role="alert">
+                Thông tin không hợp lệ! Một trường có dữ liệu không hợp lệ.
+                <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                  <span aria-hidden="true">&times;</span>
+                </button>
+              </div>
+            </div>
+            <div th:if="${currentUserAut.registerExist} ">
+            <div class="alert alert-danger alert-dismissible" role="alert">
+              Người dùng đã tồn tại. Vui lòng đăng nhập!
+              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section> <!-- end login -->
+
+
+    <!-- Footer Type-1 -->
+    <footer class="footer footer-type-1 bg-white">
+      <div th:insert="user/footer :: footer"></div>
+    </footer> <!-- end footer -->
+
+<!--     Footer Type-1
+    <footer class="footer footer-type-1 bg-white">
+      <div class="container">
+        <div class="footer-widgets top-bottom-dividers pb-mdm-20">
+          <div class="row">
+
+            <div class="col-md-2 col-sm-4 col-xs-4 col-xxs-12">
+              <div class="widget footer-links">
+                <h5 class="widget-title uppercase">Information</h5>
+                <ul class="list-no-dividers">
+                  <li><a href="#">Our stores</a></li>
+                  <li><a href="#">About us</a></li>
+                  <li><a href="#">Business with us</a></li>
+                  <li><a href="#">Delivery information</a></li>
+                  <li><a href="#">Terms &amp; Conditions</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-2 col-sm-4 col-xs-4 col-xxs-12">
+              <div class="widget footer-links">
+                <h5 class="widget-title uppercase">Help</h5>
+                <ul class="list-no-dividers">                  
+                  <li><a href="#">Contact us</a></li>
+                  <li><a href="#">Track order</a></li>
+                  <li><a href="#">F.A.Q</a></li>
+                  <li><a href="#">Privacy policy</a></li>
+                  <li><a href="#">Returns</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-md-2 col-sm-4 col-xs-4 col-xxs-12">
+              <div class="widget footer-links">
+                <h5 class="widget-title uppercase">Account</h5>
+                <ul class="list-no-dividers">
+                  <li><a href="#">My account</a></li>
+                  <li><a href="#">Wishlist</a></li>
+                  <li><a href="#">Order history</a></li>
+                  <li><a href="#">Special gifts</a></li>
+                  <li><a href="#">Track order</a></li>
+                </ul>
+              </div>
+            </div>              
+
+            <div class="col-md-3 col-sm-6 col-xs-12">
+              <div class="widget">
+                <h5 class="widget-title uppercase">about us</h5>
+                <p class="mb-0">A-ha Shop is a very slick and clean e-commerce template with endless possibilities. Creating an awesome clothes store with this Theme is easy than you can imagine.</p>
+              </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6 col-xs-12">
+              <div class="widget footer-get-in-touch">
+                <h5 class="widget-title uppercase">Contact</h5>
+                <address class="footer-address"><span>Address:</span> Philippines, PO Box 620067, Talay st. 66, A-ha inc.</address>
+                <p>Phone: <a href="tel:+1-888-1554-456-123">+ 1-888-1554-456-123</a></p>
+                <p>Email: <a href="mailto:themesupport@gmail.com">themesupport@gmail.com</a></p>
+                <div class="social-icons rounded mt-20">
+                  <a href="#"><i class="fa fa-twitter"></i></a>
+                  <a href="#"><i class="fa fa-facebook"></i></a>
+                  <a href="#"><i class="fa fa-google-plus"></i></a>
+                  <a href="#"><i class="fa fa-linkedin"></i></a>
+                  <a href="#"><i class="fa fa-vimeo"></i></a>
+                </div>
+              </div>
+            </div>  end stay in touch
+
+          </div>
+        </div>    
+      </div>  end container
+
+      <div class="bottom-footer bg-white">
+        <div class="container">
+          <div class="row">
+
+            <div class="col-sm-6 col-xs-12 footer-payment-systems text-right sm-text-center mt-sml-10">
+              <i class="fa fa-cc-paypal"></i>
+              <i class="fa fa-cc-visa"></i>
+              <i class="fa fa-cc-mastercard"></i>
+              <i class="fa fa-cc-discover"></i>
+              <i class="fa fa-cc-amex"></i>
+            </div>
+          </div>
+        </div>
+      </div>  end bottom footer
+    </footer>  end footer -->
+
+    <div id="back-to-top">
+      <a href="#top"><i class="fa fa-angle-up"></i></a>
+    </div>
+    
+  </main> <!-- end main container -->
+  <script>
+
+    const password = document.getElementById("reg_password")
+            , confirm_password = document.getElementById("reg_confirmed_password");
+
+    function validatePassword(){
+      if(password.value !== confirm_password.value) {
+        confirm_password.setCustomValidity("Mật khẩu không khớp");
+      } else {
+        confirm_password.setCustomValidity('');
+      }
+    }
+
+    password.onchange = validatePassword;
+    confirm_password.onkeyup = validatePassword;
+
+  </script>
+  <script type="text/javascript" th:src="@{/user/js/jquery.min.js}"></script>
+  <script type="text/javascript" th:src="@{/user/js/bootstrap.min.js}"></script>
+  <script type="text/javascript" th:src="@{/user/js/plugins.js}"></script>
+  <script type="text/javascript" th:src="@{/user/js/scripts.js}"></script>
+
+
+  <!-- jQuery Scripts -->   
+ <!-- <script type="text/javascript" src="js/jquery.min.js"></script>
+  <script type="text/javascript" src="js/bootstrap.min.js"></script>
+  <script type="text/javascript" src="js/plugins.js"></script>
+  <script type="text/javascript" src="js/scripts.js"></script>
+    -->
+</body>
+</html>
+
+
+

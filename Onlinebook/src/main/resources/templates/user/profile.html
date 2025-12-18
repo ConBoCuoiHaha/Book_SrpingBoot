@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>HungAbc book</title>
+
+  <meta charset="utf-8">
+  <!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="description" content="">
+  
+  <!-- Google Fonts -->
+  <link href='http://fonts.googleapis.com/css?family=Maven+Pro:400,700%7CRaleway:300,400,700%7CPlayfair+Display:700' rel='stylesheet'>
+
+  <!-- Css -->
+
+    <link th:href="@{/user/css/sidenavbar.css}" rel="stylesheet">
+    <link th:href="@{/user/css/bootstrap.min.css}" rel="stylesheet">
+    <link th:href="@{/user/css/font-icons.css}" rel="stylesheet">
+    <link th:href="@{/user/css/style.css}" rel="stylesheet">
+   <!--  <link th:href="@{/user/css/animate.min.css}" rel="stylesheet"> -->
+  <!-- Favicons -->
+    <link th:href="@{/user/img/favicon.ico}" rel="shortcut icon">
+    <link th:href="@{/user/img/apple-touch-icon.png}" rel="apple-touch-icon">
+    <link th:href="@{/user/img/apple-touch-icon-72x72.png}" sizes="72x72" rel="apple-touch-icon">
+    <link th:href="@{/user/img/apple-touch-icon-114x114.png}" sizes="114x114" rel="apple-touch-icon">
+
+</head>
+
+<body>
+
+<div th:insert="user/user-panel-navbar :: user-panel-navbar"></div>
+
+<div class="content">
+
+    <div class="page-content" style="height: 100%;margin-top: 50px;margin-left: 20px;" >
+
+      <div class="text-center"> <h1>Hồ sơ</h1> </div>  
+      <br>
+      <br>
+      
+        <div class="container" >
+                  <div class="text-center">
+                  <div class="row">
+
+
+            <div class="col-sm-6">
+                      
+                    
+                <div class="card" style=" border-style: solid;
+                border-width: 1px;border-color:rgba(242, 103, 34, 0.5);padding: 15px 8px 15px 8px;">
+
+                  <h3 class="card-header info-color white-text text-center py-4" >
+                      Quản lý thông tin
+                  </h3>
+                  <br><br>
+                  <!--Card content-->
+                  <div class="card-body px-lg-5">
+
+                      <!-- Form -->
+                      <form class="text-center"  th:action="@{/user/updateInformation}" th:object="${updateUserInfoForm}"  style="color: #757575;"  method="post" >
+
+                        <div class="alert alert-warning" role="alert">
+                          Lưu ý: Bạn không thể thay đổi email vì lý do bảo mật
+                            <br> <hr> <br>
+                            Vui lòng nhập số điện thoại theo định dạng (XXXX XXX XX XX)
+                        </div>
+
+                          <br>
+
+                          <!-- Name -->
+                          <div class="md-form mt-3">
+                              <label for="materialSubscriptionFormName">Họ và tên</label>
+                              <input type="text" id="materialSubscriptionFormName"  th:field="*{name}" placeholder="Nhập tên của bạn!" class="form-control" required>
+
+                          </div>
+
+
+                          <div class="md-form">
+                              <label for="materialSubscriptionFormPhone">Số điện thoại</label>
+                              <input type="text" id="materialSubscriptionFormPhone"   th:field="*{phone}"  pattern="[0-9]{4} [0-9]{3} [0-9]{2} [0-9]{2}" placeholder="Nhập số điện thoại theo format XXXX XXX XX XX" class="form-control" required>
+
+
+                          </div>
+
+                          <div class="md-form">
+                            <label for="materialSubscriptionFormAddress">Địa chỉ</label>
+                            <input type="text" id="materialSubscriptionFormAddress"  th:field="*{address}" class="form-control" placeholder="Nhập địa chỉ của bạn" required>
+
+                        </div>
+
+
+                  <button class="btn btn-outline-info btn-rounded btn-block z-depth-0 my-4 waves-effect" style="left:25%;width: 50%;" type="submit"  >Lưu thay đổi</button>
+
+              </form>
+                    <br> <br>
+
+                      <div th:if="${currentManageStatus.isManageInvalidField()} ">
+
+                          <div class="alert alert-danger alert-dismissible" role="alert">
+                              Thông tin không hợp lệ! Vui lòng nhập ký tự hợp lệ.
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                              </button>
+                          </div>
+                      </div>
+                      <div th:if="${currentManageStatus.isManageSuccess()} ">
+
+                          <div class="alert alert-success alert-dismissible" role="alert">
+                              Thông tin của bạn đã được cập nhật thành công!
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                              </button>
+                          </div>
+                      </div>
+              </div>
+
+            </div>
+                  
+            </div>
+
+              <div class="col-sm-6">
+                   
+                <div class="card"  style=" border-style: solid;
+                border-width: 1px;border-color:rgba(242, 103, 34, 0.5);padding: 15px 8px 15px 8px;">
+
+                  <h3 class="card-header info-color white-text text-center py-4" style="border: #3498DB" >
+                      Đổi mật khẩu
+                  </h3>
+                  <br><br>
+                  <!--Card content-->
+                  <div class="card-body px-lg-5">
+
+                      <!-- Form -->
+                      <form class="text-center"  th:action="@{/user/updatePassword}" th:object="${userUpdatePasswordForm}" style="color: #757575;" method="post" >
+                        <div class="alert alert-warning" role="alert">
+                          Vui lòng không sử dụng khoảng trắng trong mật khẩu.
+                        </div>
+                          <br>
+                          <!-- Name -->
+                          <div class="md-form mt-3">
+                              <label for="materialSubscriptioncurrent">Mật khẩu hiện tại</label>
+                              <input type="password" id="materialSubscriptioncurrent"  th:field="*{currentPassword}" placeholder="Nhập mật khẩu hiện tại" class="form-control" required>
+
+                          </div>
+
+                          <div class="md-form">
+                              <label for="pw1">Mật khẩu mới</label>
+                              <input type="password" id="pw1"  th:field="*{newPassword}"  placeholder="Nhập mật khẩu mới" class="form-control" required>
+
+                          </div>
+
+                          <div class="md-form">
+                            <label for="pw2">Nhập lại mật khẩu mới</label>
+                            <input type="password" id="pw2"  th:field="*{newPasswordRepeat}" placeholder="Nhập lại mật khẩu mới" class="form-control" required>
+
+                        </div>
+
+
+                  <button class="btn btn-outline-info btn-rounded btn-block z-depth-0 my-4 waves-effect" style="left:25%;width: 50%;" type="submit">Đổi mật khẩu</button>
+
+              </form>
+
+                      <br> <br>
+
+                      <div th:if="${currentManageStatus.isPasswordSuccess()} ">
+
+                          <div class="alert alert-success alert-dismissible" role="alert">
+                              Mật khẩu của bạn đã được cập nhật thành công!
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                              </button>
+                          </div>
+                      </div>
+                      <div th:if="${currentManageStatus.isPasswordInvalidField()} ">
+
+                          <div class="alert alert-danger alert-dismissible" role="alert">
+                              Mật khẩu không được chứa khoảng trắng
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                              </button>
+                          </div>
+                      </div>
+                      <div th:if="${currentManageStatus.isPasswordWrongPassword()} ">
+
+                          <div class="alert alert-danger alert-dismissible" role="alert">
+                              Mật khẩu hiện tại không đúng. Vui lòng thử lại
+                              <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                                  <span aria-hidden="true">&times;</span>
+                              </button>
+                          </div>
+                      </div>
+
+
+
+              </div>
+
+            </div>
+
+                    </div>
+                   
+                   
+                </div>
+
+            </div>
+
+
+
+        </div>
+              
+    
+    </div>
+
+</div>
+
+<script>
+
+
+  const password = document.getElementById("pw1")
+          , confirm_password = document.getElementById("pw2");
+
+  function validatePassword(){
+    if(password.value !== confirm_password.value) {
+      confirm_password.setCustomValidity("Mật khẩu không khớp");
+    } else {
+      confirm_password.setCustomValidity('');
+    }
+  }
+
+  password.onchange = validatePassword;
+  confirm_password.onkeyup = validatePassword;
+
+</script>
+
+  <!-- jQuery Scripts -->
+  <script type="text/javascript" th:src="@{/user/js/jquery.min.js}"></script>
+  <script type="text/javascript" th:src="@{/user/js/bootstrap.min.js}"></script>
+  <script type="text/javascript" th:src="@{/user/js/plugins.js}"></script>
+  <script type="text/javascript" th:src="@{/user/js/scripts.js}"></script>
+    
+</body>
+</html>
+
+
+

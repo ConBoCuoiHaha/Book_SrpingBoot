@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Content-Language" content="en">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <title>HungAbc book</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, shrink-to-fit=no" />
+    <meta name="description" content="This is an example dashboard created using build-in elements and components.">
+    <meta name="msapplication-tap-highlight" content="no">
+
+    <link th:href="@{/admin/main.css}" rel="stylesheet"></head>
+</head>
+<body>
+
+<div class="app-sidebar__inner" th:fragment="side-navbar-admin">
+    <ul class="vertical-nav-menu">
+        <li class="app-sidebar__heading">Bảng điều khiển</li>
+
+        <li>
+            <a th:href="@{/viewandconfirmsales/listorders}">
+                <i class="metismenu-icon pe-7s-cart"></i>
+                Đơn hàng
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/managecustomers/listcustomers}">
+                <i class="metismenu-icon pe-7s-users"></i>
+                Quản lý khách hàng
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/managebooks/listbooks}">
+                <i class="metismenu-icon pe-7s-notebook"></i>
+                Quản lý sách
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/managecategories/listcategories}">
+                <i class="metismenu-icon pe-7s-photo-gallery"></i>
+                Quản lý danh mục
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/managemails/listmails}">
+                <i class="metismenu-icon pe-7s-mail"></i>
+                Hiển thị thư
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/viewdeliveries/listdeliveriessituations}">
+                <i class="metismenu-icon pe-7s-map-2"></i>
+                Tình trạng giao hàng
+            </a>
+        </li>
+        <li>
+            <a th:href="@{/managecargofirms/listcargofirms}">
+                <i class="metismenu-icon pe-7s-box2"></i>
+                Quản lý công ty vận chuyển
+            </a>
+        </li>
+
+
+    </ul>
+</div>
+
+<script type="text/javascript" th:src="@{/admin/scripts/main.js}"></script>
+</body>
+</html>
+
+
+
