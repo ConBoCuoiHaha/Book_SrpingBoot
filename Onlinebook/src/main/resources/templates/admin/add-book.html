@@ -62,10 +62,7 @@
                         <div class="widget-content-wrapper">
 
                             <div class="widget-content-right header-user-info ml-3">
-                                <button class="mb-2 mr-2 btn btn-danger">
-                                    <i class="nav-link-icon fa fa-cog"></i>
-                                    <font color="white">Đăng xuất</font>
-                                </button>
+                                <a th:href="@{/home/logout}" class="mb-2 mr-2 btn btn-danger"><i class="nav-link-icon fa fa-cog"></i><font color="white">Đăng xuất</font></a>
                             </div>
                         </div>
                     </div>
@@ -348,6 +345,8 @@
 </div>
 <script type="text/javascript" th:src="@{/admin/scripts/main.js}" ></script></body>
 </html>
+
+
 
 
 
