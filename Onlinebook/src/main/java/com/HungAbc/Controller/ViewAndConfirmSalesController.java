@@ -99,9 +99,13 @@ public class ViewAndConfirmSalesController {
         for(PurchaseRequest p:orders){
             // Calculating total price
             float total=0;
-            for(Cart c:p.getCarts()){
-                Book book = c.getBookId();
-                total+=(book.getPrice()*c.getCount());
+            if (p.getCarts() != null) {
+                for(Cart c:p.getCarts()){
+                    Book book = c.getBookId();
+                    if (book != null) {
+                        total += (book.getPrice() * c.getCount());
+                    }
+                }
             }
             totalOfOrders.add(total);
         }

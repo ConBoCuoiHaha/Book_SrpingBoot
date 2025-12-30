@@ -22,6 +22,7 @@ import java.security.NoSuchAlgorithmException;
  
 import java.sql.Array;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
 import java.util.*;
  
 
@@ -442,7 +443,14 @@ public class LoginController {
         return recommendedBooks;
     }
 
+    private List<Book> cachedBestSellers;
+    private LocalDateTime lastBestSellerUpdate;
+
     public List<Book> bestSellerBooks(){
+        if (cachedBestSellers != null && lastBestSellerUpdate != null && 
+            java.time.Duration.between(lastBestSellerUpdate, LocalDateTime.now()).toMinutes() < 10) {
+            return cachedBestSellers;
+        }
 
         Map<Integer,Integer> bookNumbers = new TreeMap<>();
         List<Book> books = bookDAO.findAll();
@@ -458,14 +466,10 @@ public class LoginController {
 
                         if (c.getPurchaseRequest().getInCargo() != null){
                             total+= c.getCount();
-
                         }
                     }
-
                 }
-
             }
-
             bookNumbers.put(b.getId(),total);
         }
 
@@ -473,13 +477,10 @@ public class LoginController {
         bookNumbers= treeMapSorting.sortByValues(bookNumbers);
 
         if(bookNumbers.size()<= 8){
-
             for(Map.Entry<Integer,Integer> entry : bookNumbers.entrySet()) {
-
                 int key = entry.getKey();
                 int value = entry.getValue();
                 if (value>0){
-
                     bestSellers.add(bookDAO.findById(key));
                 }
             }
@@ -488,11 +489,9 @@ public class LoginController {
             int limit = 8;
             int counter = 0;
             for(Map.Entry<Integer,Integer> entry : bookNumbers.entrySet()) {
-
                 int key = entry.getKey();
                 int value = entry.getValue();
                 if (value>0 && (counter >= bookNumbers.size()-limit)){
-
                     bestSellers.add(bookDAO.findById(key));
                 }
                 counter++;
@@ -500,9 +499,12 @@ public class LoginController {
         }
 
         Collections.reverse(bestSellers);
+        
+        // Update Cache
+        cachedBestSellers = bestSellers;
+        lastBestSellerUpdate = LocalDateTime.now();
+        
         return bestSellers;
-
-
     }
 
     @GetMapping("cartIsSuccessfull")

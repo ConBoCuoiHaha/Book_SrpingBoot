@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
   <title>HungAbc book</title>
 
@@ -7,10 +8,11 @@
   <!--[if IE]><meta http-equiv='X-UA-Compatible' content='IE=edge,chrome=1'><![endif]-->
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="description" content="">
-  
+
   <!-- Google Fonts -->
-  <link href='http://fonts.googleapis.com/css?family=Maven+Pro:400,700%7CRaleway:300,400,700%7CPlayfair+Display:700' rel='stylesheet'>
-  
+  <link href='https://fonts.googleapis.com/css?family=Maven+Pro:400,700%7CRaleway:300,400,700%7CPlayfair+Display:700'
+    rel='stylesheet'>
+
   <link th:href="@{/user/css/bootstrap.min.css}" rel="stylesheet">
   <link th:href="@{/user/css/magnific-popup.css}" rel="stylesheet">
   <link th:href="@{/user/css/font-icons.css}" rel="stylesheet">
@@ -24,7 +26,7 @@
   <link th:href="@{/user/img/apple-touch-icon.png}" rel="apple-touch-icon">
   <link th:href="@{/user/img/apple-touch-icon-72x72.png}" sizes="72x72" rel="apple-touch-icon">
   <link th:href="@{/user/img/apple-touch-icon-114x114.png}" sizes="114x114" rel="apple-touch-icon">
-  <link th:href="@{/user/css/theme.css}"  type="text/css" media="all" rel="stylesheet">
+  <link th:href="@{/user/css/theme.css}" type="text/css" media="all" rel="stylesheet">
 
   <!-- external olanlar için-->
 
@@ -40,19 +42,25 @@
   </div>
 
   <main class="content-wrapper oh">
-    <div th:if="${purchaseIsSuccessfull}" style="text-align: center;" class="alert alert-success fade in alert-dismissible" role="alert">
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
-      <h5><strong>Mua hàng thành công! &nbsp;&nbsp;</strong>Chúng tôi đã nhận được đơn hàng của bạn. Bạn có thể thư giãn và mơ về những cuốn sách cho đến khi nhận được hàng.</h5>
+    <div th:if="${purchaseIsSuccessfull}" style="text-align: center;"
+      class="alert alert-success fade in alert-dismissible" role="alert">
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+          aria-hidden="true">×</span></button>
+      <h5><strong>Mua hàng thành công! &nbsp;&nbsp;</strong>Chúng tôi đã nhận được đơn hàng của bạn. Bạn có thể thư giãn
+        và mơ về những cuốn sách cho đến khi nhận được hàng.</h5>
     </div>
-    <div th:if="${cartIsSuccessfull}" style="text-align: center;" class="alert alert-success fade in alert-dismissible" role="alert">
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">×</span></button>
-      <h5><strong>Thêm vào giỏ thành công! &nbsp;&nbsp;</strong>Bây giờ bạn có thể tiếp tục mua sắm hoặc thanh toán.</h5>
+    <div th:if="${cartIsSuccessfull}" style="text-align: center;" class="alert alert-success fade in alert-dismissible"
+      role="alert">
+      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span
+          aria-hidden="true">×</span></button>
+      <h5><strong>Thêm vào giỏ thành công! &nbsp;&nbsp;</strong>Bây giờ bạn có thể tiếp tục mua sắm hoặc thanh toán.
+      </h5>
     </div>
     <div th:insert="user/navbar :: navbar"></div>
 
     <!-- Navigation-->
 
-     <hr>
+    <hr>
     <!-- Hero Slider -->
     <section class="section-wrap nopadding">
       <div class="container">
@@ -68,22 +76,23 @@
                 <div class="hero-holder text-center">
                   <div class="hero-lines" style="margin-top: 10%;">
                     <h1 th:text="${campaign.note}" class="hero-heading white "></h1>
-                    
+
                   </div>
-                  <a th:href="@{/searchpage/listbooks/(clickedCampaignCategory=1)}" class="btn btn-lg btn-warning"  style="top:0px;margin-top: 10%;" ><span>Tìm hiểu thêm</span></a>
+                  <a th:href="@{/searchpage/listbooks/(clickedCampaignCategory=1)}" class="btn btn-lg btn-warning"
+                    style="top:0px;margin-top: 10%;"><span>Tìm hiểu thêm</span></a>
                 </div>
               </li>
 
             </ul>
           </div>
         </div> <!-- end slider -->
-      </div> 
-        
+      </div>
+
     </section> <!-- end hero slider -->
 
 
     <div th:if="${session.username != null and session.username.loggedin}">
-    <!-- Recommended For You -->
+      <!-- Recommended For You -->
 
       <section class="section-wrap pb-0">
         <div class="container">
@@ -105,8 +114,9 @@
                   <div class="product-label">
                     <span class="sale" style="background-color:darkred;color: whitesmoke;">RECOMMENDED</span>
                   </div>
-                  <div class="product-actions"  style=" pointer-events: none;">
-                    <a href="#" class="product-add-to-compare"  data-toggle="tooltip" data-placement="bottom" title="Add to compare">
+                  <div class="product-actions" style=" pointer-events: none;">
+                    <a href="#" class="product-add-to-compare" data-toggle="tooltip" data-placement="bottom"
+                      title="Add to compare">
                       <i class="fa fa-exchange"></i>
                     </a>
                   </div>
@@ -115,8 +125,9 @@
 
                 <div class="product-details">
 
-                  <div class="text-center" >
-                    <h3 style="width:99%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap" th:text="${theRecommendedBook.title}">
+                  <div class="text-center">
+                    <h3 style="width:99%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap"
+                      th:text="${theRecommendedBook.title}">
 
                     </h3>
 
@@ -124,14 +135,18 @@
 
                     </h4>
                     <span class="price">
-                <ins>
-                  <span th:text="${theRecommendedBook.price}+' $'" style="font-size: 25px;" class="ammount"></span>
-                  <br><br>
-                </ins>
-              </span>
+                      <ins>
+                        <span th:text="${theRecommendedBook.price}+' $'" style="font-size: 25px;"
+                          class="ammount"></span>
+                        <br><br>
+                      </ins>
+                    </span>
                   </div>
-                  <a th:if="${session.username != null and session.username.loggedin}" th:href="@{/cart/addbooktocartinsearch/(addedbookID=${theRecommendedBook.id},bookId=${0})}" class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
-                  <a th:unless="${session.username != null and session.username.loggedin}" th:href="@{/home/login}" class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
+                  <a th:if="${session.username != null and session.username.loggedin}"
+                    th:href="@{/cart/addbooktocartinsearch/(addedbookID=${theRecommendedBook.id},bookId=${0})}"
+                    class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
+                  <a th:unless="${session.username != null and session.username.loggedin}" th:href="@{/home/login}"
+                    class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
 
                 </div>
 
@@ -163,14 +178,15 @@
           <div th:each="theBestSeller: ${theBestSellerBooks}" class="col-md-3 col-xs-12 animated-from-left">
             <div class="product-item">
               <div class="product-img">
-                <a  th:href="@{/product/productdetail/(bookId=${theBestSeller.id})}">
+                <a th:href="@{/product/productdetail/(bookId=${theBestSeller.id})}">
                   <img th:src="${theBestSeller.imageURL}" style="height: 350px;" alt="">
                 </a>
                 <div class="product-label">
                   <span class="sale" style="background-color:darkred;color: whitesmoke;">NEW</span>
                 </div>
-                <div class="product-actions"  style=" pointer-events: none;">
-                  <a href="#" class="product-add-to-compare"  data-toggle="tooltip" data-placement="bottom" title="Add to compare">
+                <div class="product-actions" style=" pointer-events: none;">
+                  <a href="#" class="product-add-to-compare" data-toggle="tooltip" data-placement="bottom"
+                    title="Add to compare">
                     <i class="fa fa-exchange"></i>
                   </a>
                 </div>
@@ -180,8 +196,9 @@
               <div class="product-details">
 
 
-                <div class="text-center" >
-                  <h3 style="width:99%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap" th:text="${theBestSeller.title}">
+                <div class="text-center">
+                  <h3 style="width:99%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap"
+                    th:text="${theBestSeller.title}">
 
                   </h3>
 
@@ -189,14 +206,17 @@
 
                   </h4>
                   <span class="price">
-                <ins>
-                  <span th:text="${theBestSeller.price}+' $'" style="font-size: 25px;" class="ammount"></span>
-                  <br><br>
-                </ins>
-              </span>
+                    <ins>
+                      <span th:text="${theBestSeller.price}+' $'" style="font-size: 25px;" class="ammount"></span>
+                      <br><br>
+                    </ins>
+                  </span>
                 </div>
-                <a th:if="${session.username != null and session.username.loggedin}" th:href="@{/cart/addbooktocartinsearch/(addedbookID=${theBestSeller.id},bookId=${0})}" class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
-                <a th:unless="${session.username != null and session.username.loggedin}" th:href="@{/home/login}"  class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
+                <a th:if="${session.username != null and session.username.loggedin}"
+                  th:href="@{/cart/addbooktocartinsearch/(addedbookID=${theBestSeller.id},bookId=${0})}"
+                  class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
+                <a th:unless="${session.username != null and session.username.loggedin}" th:href="@{/home/login}"
+                  class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
 
               </div>
 
@@ -208,7 +228,7 @@
 
         </div> <!-- end row -->
       </div>
-    </section> <!-- end best sellers -->  
+    </section> <!-- end best sellers -->
 
 
     <section class="section-wrap pb-0">
@@ -223,50 +243,55 @@
         <div class="row">
 
           <form>
-          <div th:each="theNewBook: ${theNewBooks}" class="col-md-3 col-xs-12 animated-from-left">
-            <div class="product-item">
-              <div class="product-img">
-                <a th:href="@{/product/productdetail/(bookId=${theNewBook.id})}">
-                  <img th:src="${theNewBook.imageURL}" style="height: 350px;" alt="">
-               </a>
-               <div class="product-label">
-                <span class="sale" style="background-color:darkred;color: whitesmoke;">NEW</span>
-              </div>
-                <div class="product-actions"  style=" pointer-events: none;">
-                  <a href="#" class="product-add-to-compare"  data-toggle="tooltip" data-placement="bottom" title="Add to compare">
-                    <i class="fa fa-exchange"></i>
-
+            <div th:each="theNewBook: ${theNewBooks}" class="col-md-3 col-xs-12 animated-from-left">
+              <div class="product-item">
+                <div class="product-img">
+                  <a th:href="@{/product/productdetail/(bookId=${theNewBook.id})}">
+                    <img th:src="${theNewBook.imageURL}" style="height: 350px;" alt="">
                   </a>
+                  <div class="product-label">
+                    <span class="sale" style="background-color:darkred;color: whitesmoke;">NEW</span>
+                  </div>
+                  <div class="product-actions" style=" pointer-events: none;">
+                    <a href="#" class="product-add-to-compare" data-toggle="tooltip" data-placement="bottom"
+                      title="Add to compare">
+                      <i class="fa fa-exchange"></i>
+
+                    </a>
+                  </div>
+                  <a href="#" class="product-quickview" style=" pointer-events: none;">Xem chi tiết</a>
                 </div>
-                <a href="#" class="product-quickview" style=" pointer-events: none;">Xem chi tiết</a>
+
+                <div class="product-details">
+
+                  <div class="text-center">
+                    <h3 style="width:99%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap"
+                      th:text="${theNewBook.title}">
+
+                    </h3>
+
+                    <h4 th:text="${theNewBook.authorName}" style="font-size: 12px;">
+
+                    </h4>
+                    <span class="price">
+                      <ins>
+                        <span th:text="${theNewBook.price}+' $'" style="font-size: 25px;" class="ammount"></span>
+                        <br><br>
+                      </ins>
+                    </span>
+                  </div>
+
+                  <a th:if="${session.username != null and session.username.loggedin}"
+                    th:href="@{/cart/addbooktocartinsearch/(addedbookID=${theNewBook.id},bookId=${0})}"
+                    class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
+                  <a th:unless="${session.username != null and session.username.loggedin}" th:href="@{/home/login}"
+                    class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
+                </div>
+
+
               </div>
 
-              <div class="product-details">
-
-              <div class="text-center" >
-                <h3 style="width:99%;overflow: hidden;text-overflow: ellipsis;white-space: nowrap" th:text="${theNewBook.title}">
-
-                </h3>
-
-              <h4 th:text="${theNewBook.authorName}" style="font-size: 12px;">
-
-              </h4>
-              <span class="price">
-                <ins>
-                  <span th:text="${theNewBook.price}+' $'" style="font-size: 25px;" class="ammount"></span>
-                  <br><br>
-                </ins>
-              </span>
             </div>
-
-                <a th:if="${session.username != null and session.username.loggedin}" th:href="@{/cart/addbooktocartinsearch/(addedbookID=${theNewBook.id},bookId=${0})}" class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
-                <a th:unless="${session.username != null and session.username.loggedin}" th:href="@{/home/login}" class="btn btn-md btn-color"><span>Thêm vào giỏ</span></a>
-              </div>
-          
-
-            </div>
-
-          </div>
 
 
 
@@ -294,16 +319,14 @@
   <script type="text/javascript" th:src="@{/user/js/plugins.js}"></script>
   <script type="text/javascript" th:src="@{/user/js/scripts.js}"></script>
 
-<!--
+  <!--
   <script type="text/javascript" src="js/jquery.min.js"></script>
   <script type="text/javascript" src="js/bootstrap.min.js"></script>
   <script type="text/javascript" src="js/plugins.js"></script>
   <script type="text/javascript" src="js/scripts.js"></script>
 -->
-  
-    
+
+
 </body>
+
 </html>
-
-
-

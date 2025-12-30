@@ -24,7 +24,7 @@ public interface CartDAO extends JpaRepository<Cart,Integer> {
     @Query("select s from Cart s where s.customer.id = ?1 and s.purchaseRequest is null ")
     public List<Cart> getCartsByUser(int customerId);
 
-    @Query("select sum(s.bookId.priceWithCampaign*s.count) from Cart s where s.customer.id = ?1 and s.purchaseRequest is null ")
+    @Query("select sum(coalesce(s.bookId.priceWithCampaign, s.bookId.price) * s.count) from Cart s where s.customer.id = ?1 and s.purchaseRequest is null ")
     public Float getTotalCart(int customerId);
 
     @Query("select s from Cart s where s.customer.id = ?1 and s.purchaseRequest is null and s.bookId.count-s.count<0")

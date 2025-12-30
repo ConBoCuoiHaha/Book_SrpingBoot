@@ -54,7 +54,7 @@ public class Book {
     private float price;
 
     @Column(name="price_with_campaign")
-    private float priceWithCampaign;
+    private Float priceWithCampaign;
 
 
 
@@ -105,11 +105,14 @@ public class Book {
         this.comments = comments;
     }
 
-    public float getPriceWithCampaign() {
+    public Float getPriceWithCampaign() {
+        if (priceWithCampaign == null) {
+            return price;
+        }
         return priceWithCampaign;
     }
 
-    public void setPriceWithCampaign(float priceWithCampaign) {
+    public void setPriceWithCampaign(Float priceWithCampaign) {
         this.priceWithCampaign = priceWithCampaign;
     }
 

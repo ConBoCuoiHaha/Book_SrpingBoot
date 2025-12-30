@@ -149,6 +149,9 @@
                           <div class="row">
                             <p style="width: 250px; white-space: nowrap;overflow: hidden;text-overflow: ellipsis;" th:text="${item.bookId.title}+' - '+${item.bookId.authorName}"></p>
                             <span class="count" th:text="' x '+${item.count}"></span>
+                            <a th:href="@{/cart/removebooktocartinsearch/(deletedCartId=${item.id}, isComeFrom='checkoutstart')}" style="color: red; margin-left: 10px;" title="Xóa khỏi giỏ hàng">
+                              <i class="fa fa-times"></i>
+                            </a>
                           </div>
                         </th>
                         <td>

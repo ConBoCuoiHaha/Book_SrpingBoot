@@ -45,6 +45,10 @@ public class UserPanelController {
 
         UserAuthantication userAuthantication = (UserAuthantication) session.getAttribute("username");
 
+        if (userAuthantication == null) {
+            return "redirect:/home/login";
+        }
+
         if (!userAuthantication.isLoggedin()){
             session.setAttribute("username",userAuthantication);
             return "redirect:/home/HungAbc";
@@ -125,6 +129,9 @@ public class UserPanelController {
         else {
 
             UserAuthantication userAuthantication = (UserAuthantication) session.getAttribute("username");
+            if (userAuthantication == null) {
+                return "redirect:/home/login";
+            }
             List<Customer> customers = customerDAO.findByEmail(userAuthantication.getUserEmail());
             Customer customer = customers.get(0);
             customer.setPhone(inputtedPhone);
@@ -157,6 +164,9 @@ public class UserPanelController {
         }
 
         UserAuthantication userAuthantication = (UserAuthantication) session.getAttribute("username");
+        if (userAuthantication == null) {
+            return "redirect:/home/login";
+        }
         List<Customer> customers = customerDAO.findByEmail(userAuthantication.getUserEmail());
         Customer customer = customers.get(0);
         SHA256 sha256 = new SHA256();
@@ -217,7 +227,9 @@ public class UserPanelController {
                     arrivedDeliveries.add(p);
                     float count = 0;
                     for (Cart c : p.getCarts()){
-                        count+= (c.getBookId().getPriceWithCampaign()) * c.getCount();
+                        if (c.getBookId() != null) {
+                            count+= (c.getBookId().getPriceWithCampaign()) * c.getCount();
+                        }
                     }
                     arrivedDeliveryPrice.add(count);
                 }
@@ -262,7 +274,9 @@ public class UserPanelController {
                         arrivedDeliveries.add(p);
                         float count = 0;
                         for (Cart c : p.getCarts()){
-                            count+= (c.getBookId().getPriceWithCampaign()) * c.getCount();
+                            if (c.getBookId() != null) {
+                                count+= (c.getBookId().getPriceWithCampaign()) * c.getCount();
+                            }
                         }
                         arrivedDeliveryPrice.add(count);
                     }

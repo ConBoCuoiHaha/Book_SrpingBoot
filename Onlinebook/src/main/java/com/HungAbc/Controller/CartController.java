@@ -271,7 +271,7 @@ public class CartController {
 
         // To set the total of cart
         userAuth.setUserCart(cartDAO.getCartsByUser(user.getId()));
-        userAuth.setTotalCart(cartDAO.getTotalCart(user.getId()));
+        userAuth.setTotalCart( (cartDAO.getTotalCart(user.getId())==null) ? 0 : cartDAO.getTotalCart(user.getId()));
         session.setAttribute("username", userAuth);
 
         //To check where user clicked the remove cart.

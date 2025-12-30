@@ -63,7 +63,9 @@ public class ViewDeliveriesController {
 
             float total = 0;
             for (Cart cart : carts) {
-                total += cart.getBookId().getPrice() * cart.getCount();
+                    if (cart.getBookId() != null) {
+                        total += cart.getBookId().getPrice() * cart.getCount();
+                    }
             }
             totalOfOrders.add(total);
 
